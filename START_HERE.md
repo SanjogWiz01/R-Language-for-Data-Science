@@ -54,6 +54,7 @@ Keep these distinctions in mind:
 - `exercises/`: short scripts for practicing one concept at a time.
 - `notes/`: plain-language explanations, formulas, and open questions.
 - `projects/`: complete analyses, including the question, data source, code, results, and limitations.
+- `stats and prob/`: short lessons on basic statistics and probability, with runnable R examples.
 
 For each project, keep the original data source clear. Do not commit private or sensitive data. Start with small, openly licensed datasets or data you are allowed to use.
 
