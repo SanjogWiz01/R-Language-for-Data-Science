@@ -7,9 +7,10 @@ A beginner friendly path through R programming, probability, statistics, data vi
 1. Open [START_HERE.md](START_HERE.md) and set up R and an editor.
 2. Work through [your first R practice file](exercises/00_first_steps.R).
 3. Read the lessons in [theory learn](theory%20learn/00-index.md) in order.
-4. Run the code examples in [practice](practice/01_syntax_and_assignment.R).
-5. Follow [ROADMAP.md](ROADMAP.md) at a pace that leaves time to practice.
-6. Save short concept notes in `notes/` and finished analyses in `projects/`.
+4. Read the [basic statistics lessons](stats%20and%20prob/00-index.md) when you reach probability and statistics.
+5. Run the code examples in [practice](practice/01_syntax_and_assignment.R).
+6. Follow [ROADMAP.md](ROADMAP.md) at a pace that leaves time to practice.
+7. Save short concept notes in `notes/` and finished analyses in `projects/`.
 
 ## Learning path
 
@@ -25,10 +26,11 @@ A beginner friendly path through R programming, probability, statistics, data vi
 ## Suggested repository layout
 
 ```text
-practice/    runnable R code examples for core language topics
-exercises/   short practice scripts
-notes/       your explanations, formulas, and questions
-projects/    complete analyses with data sources and conclusions
+practice/         runnable R code examples for core language topics
+exercises/        short practice scripts
+notes/            your explanations, formulas, and questions
+projects/         complete analyses with data sources and conclusions
+stats and prob/   short lessons and R examples for basic statistics
 ```
 
 ## How to use this repository
