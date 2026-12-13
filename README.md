@@ -5,8 +5,8 @@ A beginner friendly path through R programming, probability, statistics, data vi
 ## Start here
 
 1. Open [START_HERE.md](START_HERE.md) and set up R and an editor.
-2. Work through [your first R practice file](exercises/00_first_steps.R).
-3. Read the lessons in [theory learn](theory%20learn/00-index.md) in order.
+2. Work through the guided [R basics course](r%20basics/00-start-here.md), running each matching `.R` script.
+3. Continue with [your first steps exercise](exercises/00_first_steps.R) and the lessons in [theory learn](theory%20learn/00-index.md).
 4. Read the [basic statistics lessons](stats%20and%20prob/00-index.md) when you reach probability and statistics.
 5. Run the code examples in [practice](practice/01_syntax_and_assignment.R).
 6. Follow [ROADMAP.md](ROADMAP.md) at a pace that leaves time to practice.
