@@ -85,16 +85,23 @@ This is a common stumbling block. When you hit it, either name the argument (`da
 
 ## Side effects inside a pipe
 
-You will sometimes want to peek at intermediate results without breaking the chain:
+You will sometimes want to peek at intermediate results without breaking the chain. Define a tiny helper that prints and returns its input:
 
 ```r
+peek <- function(x, label = "") {
+  cat(label, nrow(x), "rows\n")
+  x
+}
+
 flights |>
   filter(month == 1) |>
-  { print(nrow(.)); . } |>     # print and continue (native pipe needs braces)
+  peek("after month filter:") |>
   summarise(avg = mean(dep_delay, na.rm = TRUE))
 ```
 
-With `%>%` you can use `%T>%` (tee) to run a side-effect function and pass the value through:
+This works with **both** pipes because the data stays the first argument.
+
+With `%>%` specifically, you can also use `%T>%` (tee) to run a side effect and pass the value through:
 
 ```r
 flights %>%
@@ -103,7 +110,7 @@ flights %>%
   summarise(avg = mean(dep_delay, na.rm = TRUE))
 ```
 
-For teaching and debugging, a simpler approach is to break the pipe and assign a temporary variable. Readability beats cleverness.
+Note: the native `|>` does **not** define `.`, so `{ print(nrow(.)); . }` only works with `%>%`. For teaching and debugging, a named helper (or an intermediate variable) is clearer than clever braces.
 
 ## Debugging a broken pipeline
 
@@ -119,14 +126,19 @@ flights |>
 #> 1     0
 ```
 
-An empty result is often a silent logic bug, not a crash. To check where rows disappear, insert counts:
+An empty result is often a silent logic bug, not a crash. To check where rows disappear, insert counts with the `peek()` helper:
 
 ```r
+peek <- function(x, label = "") {
+  cat(label, nrow(x), "rows\n")
+  x
+}
+
 flights |>
   filter(month == 1) |>
-  { cat("after month filter:", nrow(.), "\n"); . } |>
+  peek("after month filter:") |>
   filter(dep_delay > 60) |>
-  { cat("after delay filter:", nrow(.), "\n"); . }
+  peek("after delay filter:")
 ```
 
 Another trick: comment out everything below the suspect line and run the partial chain. Pipes are easy to bisect.
