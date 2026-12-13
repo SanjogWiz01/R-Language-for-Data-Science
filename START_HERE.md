@@ -6,13 +6,13 @@ Welcome. You do not need to know programming or advanced math to begin. The goal
 
 Install R from the official R project site, then choose an editor. RStudio Desktop is a common beginner friendly choice; you can also use another editor that supports R. Use the current installer instructions for your operating system.
 
-Create or open this repository as your working folder. In your editor, open `exercises/00_first_steps.R` and run it a few lines at a time. Save your scripts in the repository so your work is easy to find again.
+Create or open this repository as your working folder. Begin with the guided [R basics course](r%20basics/00-start-here.md), then continue with `exercises/00_first_steps.R`. Run a few lines at a time and save your scripts in the repository so your work is easy to find again.
 
 ## 2. Your first session
 
-1. Run the first practice script from top to bottom.
+1. Work through the four lessons in [r basics](r%20basics/00-start-here.md) and run each matching `.R` script.
 2. Change a few values and predict what the result will be before running the code.
-3. Add one small example of your own at the end of the script.
+3. Add one small example of your own at the end of a script.
 4. Write down one thing that makes sense and one question in `notes/learning-log.md`.
 
 You can also start in the R console with:
