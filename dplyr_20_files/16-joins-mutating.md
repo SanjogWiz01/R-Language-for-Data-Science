@@ -155,10 +155,14 @@ Check cardinality **before** joining:
 planes |> count(tailnum) |> filter(n > 1)
 ```
 
-Modern dplyr lets you enforce expectations:
+Modern dplyr lets you declare the relationship you expect, and it errors when reality disagrees:
 
 ```r
-left_join(x, y, by = "id", relationship = "many-to-one")   # errors if y has dupes
+# y_dupes has duplicate id 2, so the true relationship is one-to-many
+left_join(x, y_dupes, by = "id", relationship = "one-to-many")   # allowed
+
+# Declaring many-to-one says "y is unique"; it is not, so dplyr errors
+left_join(x, y_dupes, by = "id", relationship = "many-to-one")   # error
 ```
 
 `relationship` options: `"one-to-one"`, `"one-to-many"`, `"many-to-one"`, `"many-to-many"`. Set it deliberately. `"many-to-many"` is usually a red flag.
@@ -234,7 +238,7 @@ stopifnot(nrow_after == nrow_before)   # a cheap safety guard
 2. Add destination latitude and longitude from `airports`.
 3. Add aircraft `manufacturer` and `seats` from `planes`, and check how many flights fail to match.
 4. Compute average departure delay per aircraft manufacturer, using the join.
-5. Check whether `planes` has duplicate `tailnum` values. Enforce `relationship = "many-to-one"` and see what happens.
+5. Check whether `planes` has duplicate `tailnum` values, then declare `relationship = "many-to-one"` in the join and see whether dplyr agrees that each flight matches at most one plane.
 6. Explain why `inner_join(flights, planes)` returns fewer rows than `left_join()`.
 
 ## Takeaways

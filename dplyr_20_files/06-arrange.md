@@ -52,11 +52,14 @@ arrange(tibble(x), desc(x))    # NA, 3, 2, 1
 If you need a different placement, sort on a helper:
 
 ```r
-# Always put NA first, ascending otherwise
+# NA last, ascending otherwise
 df |> arrange(is.na(x), x)
 
-# Always put NA last, regardless of direction
-df |> arrange(desc(is.na(x)), desc(x))
+# NA last, descending otherwise
+df |> arrange(is.na(x), desc(x))
+
+# NA first, ascending otherwise
+df |> arrange(desc(is.na(x)), x)
 ```
 
 `is.na(x)` is `FALSE` (0) for present values and `TRUE` (1) for missing ones, so sorting by it pushes `NA` around.
